@@ -36,7 +36,7 @@ export const AuthProvider = ({ children }) => {
                 return userData;
             }
         } catch (error) {
-            throw error.response?.data?.message || 'Login failed';
+            throw new Error(error.response?.data?.message || error.message || 'Login failed');
         }
     };
 
@@ -56,7 +56,7 @@ export const AuthProvider = ({ children }) => {
                 return userData;
             }
         } catch (error) {
-            throw error.response?.data?.message || 'Signup failed';
+            throw new Error(error.response?.data?.message || error.message || 'Signup failed');
         }
     };
 

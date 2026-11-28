@@ -1,5 +1,21 @@
 const mongoose = require('mongoose');
 
+const locationSchema = new mongoose.Schema({
+    type: {
+        type: String,
+        enum: ['Point'],
+        required: true
+    },
+    coordinates: {
+        type: [Number], // [longitude, latitude]
+        required: true,
+        validate: {
+            validator: (coordinates) => coordinates.length === 2,
+            message: 'Location must include longitude and latitude'
+        }
+    }
+}, { _id: false });
+
 /**
  * Reusable Address sub-schema
  * Used as embedded subdoc in User (addresses[]) and restaurantDetails.businessAddress
@@ -55,17 +71,9 @@ const addressSchema = new mongoose.Schema(
             required: [true, 'Postal code is required'],
             trim: true
         },
-        location: {
-            type: {
-                type: String,
-                enum: ['Point'],
-                default: 'Point'
-            },
-            coordinates: {
-                type: [Number], // [longitude, latitude]
-                default: undefined // optional — only set when geo is available
-            }
-        }
+        // Omit the whole GeoJSON point when coordinates are unavailable.
+        // A partial { type: 'Point' } is invalid for the 2dsphere index.
+        location: { type: locationSchema, default: undefined }
     },
     { _id: true } // each address gets its own _id for reference
 );

@@ -35,28 +35,14 @@ const DashboardStats = () => {
         };
 
         if (user?.token) fetchStats();
-    }, [user?.token]);
 
-    useEffect(() => {
-        const fetchStats = async () => {
-            try {
-                const response = await api.get('/api/restaurants/stats');
-                if (response.data.success) {
-                    setStats(response.data.data);
-                }
-            } catch (error) {
-                console.error('Error fetching stats:', error);
-            }
-        };
-
-        const socketUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-        socketRef.current = io(socketUrl);
+        socketRef.current = io(import.meta.env.VITE_API_URL || 'http://localhost:5000');
         socketRef.current.on('orderStatusUpdated', fetchStats);
 
         return () => {
             socketRef.current?.disconnect();
         };
-    }, []);
+    }, [user?.token]);
 
     return (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

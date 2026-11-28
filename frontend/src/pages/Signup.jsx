@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { FaMapMarkerAlt, FaStore, FaUser, FaLock, FaEnvelope } from 'react-icons/fa';
 import toast from 'react-hot-toast';
@@ -58,14 +58,16 @@ const Signup = () => {
                         city,
                         state,
                         postalCode,
-                        location: lat && lng ? { type: 'Point', coordinates: [lng, lat] } : undefined
+                        location: lat !== null && lng !== null
+                            ? { type: 'Point', coordinates: [lng, lat] }
+                            : undefined
                     }
                 } : {}
             );
             toast.success('Welcome to BiteReels!');
             navigate(role === 'restaurant' ? '/restaurant-dashboard' : '/');
         } catch (err) {
-            toast.error(err.response?.data?.message || err.message || 'Signup failed');
+            toast.error(err.message || 'Signup failed');
         } finally {
             setLoading(false);
         }
@@ -110,7 +112,7 @@ const Signup = () => {
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                    <motion.div whileHover={{ y: -1 }} className="space-y-2">
+                    <Motion.div whileHover={{ y: -1 }} className="space-y-2">
                         <label className="ml-1 block text-sm font-semibold text-slate-400">Username</label>
                         <div className="group relative">
                             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500 transition-colors group-focus-within:text-primary">
@@ -125,9 +127,9 @@ const Signup = () => {
                                 required
                             />
                         </div>
-                    </motion.div>
+                    </Motion.div>
 
-                    <motion.div whileHover={{ y: -1 }} className="space-y-2">
+                    <Motion.div whileHover={{ y: -1 }} className="space-y-2">
                         <label className="ml-1 block text-sm font-semibold text-slate-400">Email</label>
                         <div className="group relative">
                             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500 transition-colors group-focus-within:text-primary">
@@ -142,10 +144,10 @@ const Signup = () => {
                                 required
                             />
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </div>
 
-                <motion.div whileHover={{ y: -1 }} className="space-y-2">
+                <Motion.div whileHover={{ y: -1 }} className="space-y-2">
                     <label className="ml-1 block text-sm font-semibold text-slate-400">Password</label>
                     <div className="group relative">
                         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500 transition-colors group-focus-within:text-primary">
@@ -160,10 +162,10 @@ const Signup = () => {
                             required
                         />
                     </div>
-                </motion.div>
+                </Motion.div>
 
                 {role === 'restaurant' && (
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         transition={{ duration: 0.35 }}
@@ -258,11 +260,11 @@ const Signup = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 )}
 
                 <div className="pt-3">
-                    <motion.button
+                    <Motion.button
                         whileHover={{ scale: 1.015 }}
                         whileTap={{ scale: 0.99 }}
                         type="submit"
@@ -277,7 +279,7 @@ const Signup = () => {
                         ) : (
                             role === 'restaurant' ? 'Register Restaurant' : 'Create Customer Account'
                         )}
-                    </motion.button>
+                    </Motion.button>
                 </div>
             </form>
         </AuthLayout>

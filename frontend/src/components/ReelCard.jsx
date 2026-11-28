@@ -204,7 +204,6 @@ const ReelCard = ({ reel }) => {
                         onClick={handlePlayPause}
                         playsInline
                     />
-
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.18)_0%,rgba(2,6,23,0.08)_40%,rgba(2,6,23,0.94)_100%)]" />
                     {orderingUnavailable && <div className="pointer-events-none absolute inset-0 bg-black/26" />}
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/40 to-transparent" />
